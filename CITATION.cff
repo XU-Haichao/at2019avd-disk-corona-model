@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software or its XSPEC table model, please cite Xu et al. (2025)."
+title: "AT 2019avd disc-corona model"
+type: software
+authors:
+  - family-names: Xu
+    given-names: Haichao
+repository-code: "https://github.com/XU-Haichao/at2019avd-disk-corona-model"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Xu
+      given-names: Haichao
+    - family-names: Cao
+      given-names: Xinwu
+    - family-names: Wang
+      given-names: Yanan
+    - family-names: Zdziarski
+      given-names: Andrzej A.
+  title: "Evolution of accretion disc–corona in the TDE candidate AT 2019avd"
+  journal: "Monthly Notices of the Royal Astronomical Society"
+  year: 2025
+  volume: 544
+  issue: 2
+  start: 1748
+  end: 1757
+  doi: "10.1093/mnras/staf1877"
