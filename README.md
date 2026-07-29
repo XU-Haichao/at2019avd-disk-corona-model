@@ -93,10 +93,12 @@ First generate the full spectral grid:
 
 ```bash
 python make_xspec_table.py grid \
-    --output outputs/disk_corona_grid.npz
+    --output outputs/disk_corona_grid.npz \
+    --black-hole-mass 1.995262315e6 \
+    --radius-max-rg 100
 ```
 
-The published grid contains 31 logarithmically spaced values of `mdot = 0.01-10`, 15 linearly spaced values of `f = 0-0.7`, and 300 frequency samples. Each completed parameter pair is checkpointed. Running the same command again resumes the grid and skips completed spectra.
+The published grid contains 31 logarithmically spaced values of `mdot = 0.01-10`, 15 linearly spaced values of `f = 0-0.7`, 300 logarithmically spaced radii from `6.01 R_g` to `100 R_g`, and 300 frequency samples. The outer disc/corona radius can be changed with `--radius-max-rg`; it remains fixed at `100 R_g` when the option is omitted. Each completed parameter pair is checkpointed. Running the same command again resumes the grid and skips completed spectra.
 
 Then create the OGIP/XSPEC additive table:
 
@@ -113,6 +115,32 @@ python make_xspec_table.py inspect outputs/disk_corona.mod
 ```
 
 The default Astropy writer produces a standard XSPEC table model and does not require HEASoft. An optional `--backend heasp` route is also supplied for systems with a working HEASP Python binding.
+
+### Black-hole mass and outer radius
+
+Set the black-hole mass with `--black-hole-mass` as a linear mass in solar-mass units, not as its base-10 logarithm and not in grams. For the value adopted for AT 2019avd, $\log_{10}(M_{\rm BH}/M_\odot)=6.3$, use `--black-hole-mass 1.995262315e6`; this is also the default. Do not use `--black-hole-mass 6.3`, which would be interpreted as $6.3M_\odot$, or `10**6.3`, because command-line arguments are not evaluated as Python expressions.
+
+Set the common outer radius of the disc and corona with `--radius-max-rg`, in units of the gravitational radius $R_{\rm g}=GM_{\rm BH}/c^2$. The default `--radius-max-rg 100` reproduces the fiducial boundary used for AT 2019avd. Changing the black-hole mass while keeping `--radius-max-rg 100` keeps the dimensionless boundary fixed but changes its physical size in centimetres.
+
+In the standard TDE scenario, the outer disc radius is commonly approximated by the circularization radius and set to twice the tidal radius, $R_{\rm out}\simeq R_{\rm circ}\simeq2R_{\rm T}$, where
+
+$$
+R_{\rm T}=R_*\left(\frac{M_{\rm BH}}{M_*}\right)^{1/3}.
+$$
+
+Consequently, for a fixed stellar mass and radius,
+
+$$
+\frac{R_{\rm out}}{R_{\rm g}}\simeq\frac{2R_{\rm T}}{R_{\rm g}}=\frac{2c^2R_*}{G}M_{\rm BH}^{-2/3}M_*^{-1/3},
+$$
+
+or numerically,
+
+$$
+\frac{R_{\rm out}}{R_{\rm g}}\simeq94\left(\frac{R_*}{R_\odot}\right)\left(\frac{M_*}{M_\odot}\right)^{-1/3}\left(\frac{M_{\rm BH}}{10^6M_\odot}\right)^{-2/3}.
+$$
+
+Thus, when applying the model to a different TDE, choose `--radius-max-rg` consistently with the adopted black-hole mass and disrupted-star properties. The published value of $100R_{\rm g}$ is a fiducial approximation for a solar-like star disrupted by a black hole of order $10^6M_\odot$. Because the black-hole mass and outer radius affect the physical spectrum rather than only its overall normalization, generate a new grid file whenever either value is changed.
 
 ### The `f = 0` endpoint
 
