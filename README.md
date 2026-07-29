@@ -118,29 +118,29 @@ The default Astropy writer produces a standard XSPEC table model and does not re
 
 ### Black-hole mass and outer radius
 
-Set the black-hole mass with `--black-hole-mass` as a linear mass in solar-mass units, not as its base-10 logarithm and not in grams. For the value adopted for AT 2019avd, $\log_{10}(M_{\rm BH}/M_\odot)=6.3$, use `--black-hole-mass 1.995262315e6`; this is also the default. Do not use `--black-hole-mass 6.3`, which would be interpreted as $6.3M_\odot$, or `10**6.3`, because command-line arguments are not evaluated as Python expressions.
+Set the black-hole mass with `--black-hole-mass` as a linear mass in solar-mass units, not as its base-10 logarithm and not in grams. For the value adopted for AT 2019avd, $\log_{10}(M_{\mathrm{BH}}/M_{\odot})=6.3$, use `--black-hole-mass 1.995262315e6`; this is also the default. Do not use `--black-hole-mass 6.3`, which would be interpreted as $6.3M_{\odot}$, or `10**6.3`, because command-line arguments are not evaluated as Python expressions.
 
-Set the common outer radius of the disc and corona with `--radius-max-rg`, in units of the gravitational radius $R_{\rm g}=GM_{\rm BH}/c^2$. The default `--radius-max-rg 100` reproduces the fiducial boundary used for AT 2019avd. Changing the black-hole mass while keeping `--radius-max-rg 100` keeps the dimensionless boundary fixed but changes its physical size in centimetres.
+Set the common outer radius of the disc and corona with `--radius-max-rg`, in units of the gravitational radius $R_{\mathrm{g}}=GM_{\mathrm{BH}}/c^2$. The default `--radius-max-rg 100` reproduces the fiducial boundary used for AT 2019avd. Changing the black-hole mass while keeping `--radius-max-rg 100` keeps the dimensionless boundary fixed but changes its physical size in centimetres.
 
-In the standard TDE scenario, the outer disc radius is commonly approximated by the circularization radius and set to twice the tidal radius, $R_{\rm out}\simeq R_{\rm circ}\simeq2R_{\rm T}$, where
+In the standard TDE scenario, the outer disc radius is commonly approximated by the circularization radius and set to twice the tidal radius, $R_{\mathrm{out}}\simeq R_{\mathrm{circ}}\simeq2R_{\mathrm{T}}$, where
 
 $$
-R_{\rm T}=R_*\left(\frac{M_{\rm BH}}{M_*}\right)^{1/3}.
+R_{\mathrm{T}}=R_{\ast}\left(\frac{M_{\mathrm{BH}}}{M_{\ast}}\right)^{1/3}.
 $$
 
 Consequently, for a fixed stellar mass and radius,
 
 $$
-\frac{R_{\rm out}}{R_{\rm g}}\simeq\frac{2R_{\rm T}}{R_{\rm g}}=\frac{2c^2R_*}{G}M_{\rm BH}^{-2/3}M_*^{-1/3},
+\frac{R_{\mathrm{out}}}{R_{\mathrm{g}}}\simeq\frac{2R_{\mathrm{T}}}{R_{\mathrm{g}}}=\frac{2c^2R_{\ast}}{G}M_{\mathrm{BH}}^{-2/3}M_{\ast}^{-1/3},
 $$
 
 or numerically,
 
 $$
-\frac{R_{\rm out}}{R_{\rm g}}\simeq94\left(\frac{R_*}{R_\odot}\right)\left(\frac{M_*}{M_\odot}\right)^{-1/3}\left(\frac{M_{\rm BH}}{10^6M_\odot}\right)^{-2/3}.
+\frac{R_{\mathrm{out}}}{R_{\mathrm{g}}}\simeq94\left(\frac{R_{\ast}}{R_{\odot}}\right)\left(\frac{M_{\ast}}{M_{\odot}}\right)^{-1/3}\left(\frac{M_{\mathrm{BH}}}{10^6M_{\odot}}\right)^{-2/3}.
 $$
 
-Thus, when applying the model to a different TDE, choose `--radius-max-rg` consistently with the adopted black-hole mass and disrupted-star properties. The published value of $100R_{\rm g}$ is a fiducial approximation for a solar-like star disrupted by a black hole of order $10^6M_\odot$. Because the black-hole mass and outer radius affect the physical spectrum rather than only its overall normalization, generate a new grid file whenever either value is changed.
+Thus, when applying the model to a different TDE, choose `--radius-max-rg` consistently with the adopted black-hole mass and disrupted-star properties. The published value of $100R_{\mathrm{g}}$ is a fiducial approximation for a solar-like star disrupted by a black hole of order $10^6M_{\odot}$. Because the black-hole mass and outer radius affect the physical spectrum rather than only its overall normalization, generate a new grid file whenever either value is changed.
 
 ### The `f = 0` endpoint
 
