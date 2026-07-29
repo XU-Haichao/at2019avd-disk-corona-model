@@ -180,6 +180,7 @@ def generate_grid(args: argparse.Namespace) -> Path:
     config = ModelConfig(
         black_hole_mass_msun=args.black_hole_mass,
         distance_mpc=args.distance_mpc,
+        radius_max_rg=args.radius_max_rg,
         n_radius=args.n_radius,
         n_frequency=args.n_frequency,
     )
@@ -637,6 +638,12 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     grid.add_argument("--black-hole-mass", type=float, default=10**6.3)
     grid.add_argument("--distance-mpc", type=float, default=130.0)
+    grid.add_argument(
+        "--radius-max-rg",
+        type=float,
+        default=100.0,
+        help="Outer disc/corona radius in gravitational radii (default: 100).",
+    )
     grid.add_argument("--n-radius", type=int, default=300)
     grid.add_argument("--n-frequency", type=int, default=300)
     grid.add_argument(

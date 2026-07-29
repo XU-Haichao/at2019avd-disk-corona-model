@@ -1042,6 +1042,12 @@ def _build_argument_parser() -> argparse.ArgumentParser:
         help="Black-hole mass in solar masses (default: 10^6.3).",
     )
     parser.add_argument(
+        "--radius-max-rg",
+        type=float,
+        default=100.0,
+        help="Outer disc/corona radius in gravitational radii (default: 100).",
+    )
+    parser.add_argument(
         "--n-radius",
         type=int,
         default=300,
@@ -1073,6 +1079,7 @@ def main() -> None:
     args = _build_argument_parser().parse_args()
     config = ModelConfig(
         black_hole_mass_msun=args.black_hole_mass,
+        radius_max_rg=args.radius_max_rg,
         n_radius=args.n_radius,
         n_frequency=args.n_frequency,
     )
